@@ -31,8 +31,8 @@ export const PAGINATION = {
 export const COURSE_LEVELS = [
   { value: 'S', label: 'Starter', color: '#f5222d' },
   { value: 'Pres', label: 'Pre-School', color: '#fa8c16' },
-  { value: 'TC', label: 'Tiểu Chưởng', color: '#52c41a' },
-  { value: 'MTC', label: 'Minh Tiểu Chưởng', color: '#1890ff' },
+  { value: 'TC', label: 'Elementary', color: '#52c41a' },
+  { value: 'MTC', label: 'Intermediate', color: '#1890ff' },
 ];
 
 export const COURSE_TYPES = [
@@ -41,4 +41,3 @@ export const COURSE_TYPES = [
   { value: '4SKILLS', label: '4 Skills', color: '#13c2c2' },
   { value: 'VSTEP', label: 'VSTEP', color: '#fa8c16' },
 ];
-
