@@ -9,7 +9,6 @@ import { STORAGE_KEYS } from '@/lib/constants';
 import { storage } from '@/lib/storage';
 
 export const authService = {
-  // Firebase authentication
   loginWithFirebase: async (credentials: LoginCredentials): Promise<User> => {
     try {
       const auth = getFirebaseAuth();
@@ -38,7 +37,6 @@ export const authService = {
     }
   },
 
-  // DummyJSON authentication (fallback)
   loginWithDummyJSON: async (credentials: LoginCredentials): Promise<User> => {
     try {
       const response = await api.post<{
@@ -48,7 +46,7 @@ export const authService = {
         lastName: string;
         token: string;
       }>('/auth/login', {
-        username: credentials.email.split('@')[0], // Use email prefix as username
+        username: credentials.email.split('@')[0],
         password: credentials.password,
         expiresInMins: 60,
       });
@@ -70,13 +68,10 @@ export const authService = {
     }
   },
 
-  // Primary login method (try Firebase first, fallback to DummyJSON)
   login: async (credentials: LoginCredentials): Promise<User> => {
     try {
-      // Try Firebase first
       return await authService.loginWithFirebase(credentials);
     } catch (firebaseError) {
-      // Fallback to DummyJSON
       try {
         return await authService.loginWithDummyJSON(credentials);
       } catch (dummyError) {
@@ -90,7 +85,6 @@ export const authService = {
       const auth = getFirebaseAuth();
       await signOut(auth);
     } catch (error) {
-      // Ignore Firebase errors on logout
     } finally {
       storage.remove(STORAGE_KEYS.AUTH_TOKEN);
       storage.remove(STORAGE_KEYS.USER_DATA);
@@ -106,4 +100,3 @@ export const authService = {
     return !!token;
   },
 };
-

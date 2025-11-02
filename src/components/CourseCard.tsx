@@ -6,6 +6,7 @@ import { Course } from '@/types';
 import { ProgressBar } from './ProgressBar';
 import { useProgress } from '@/hooks/useProgress';
 import { colors } from '@/theme/colors';
+import styles from './CourseCard.module.css';
 
 const { Text, Title } = Typography;
 
@@ -60,54 +61,24 @@ export const CourseCard: React.FC<CourseCardProps> = ({ course }) => {
         hoverable
         onClick={handleClick}
         cover={
-          <div
-            style={{
-              width: '100%',
-              paddingTop: '56.25%', // 16:9 aspect ratio
-              position: 'relative',
-              overflow: 'hidden',
-              background: '#f0f0f0',
-            }}
-          >
-            <img
-              alt={course.title}
-              src={course.thumbnail}
-              style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-              }}
-            />
+          <div className={styles.thumbnailWrapper}>
+            <img alt={course.title} src={course.thumbnail} className={styles.thumbnail} />
           </div>
         }
-        style={{ height: '100%', display: 'flex', flexDirection: 'column' }}
+        className={styles.card}
         bodyStyle={{ flex: 1, display: 'flex', flexDirection: 'column' }}
       >
-        <Space direction="vertical" size="small" style={{ width: '100%', flex: 1 }}>
+        <Space direction="vertical" size="small" className={styles.content}>
           <Space wrap>
             <Tag color={getLevelColor(course.level)}>{course.level}</Tag>
             <Tag color={getTypeColor(course.kindOfCourse)}>{course.kindOfCourse}</Tag>
           </Space>
 
-          <Title level={5} style={{ margin: 0, minHeight: '48px' }}>
+          <Title level={5} className={styles.title}>
             {course.title}
           </Title>
 
-          <Text
-            type="secondary"
-            style={{
-              display: '-webkit-box',
-              WebkitLineClamp: 2,
-              WebkitBoxOrient: 'vertical',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              minHeight: '44px',
-              lineHeight: '1.5',
-            }}
-          >
+          <Text type="secondary" className={styles.description}>
             {course.description}
           </Text>
 

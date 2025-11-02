@@ -18,7 +18,6 @@ class ApiService {
   }
 
   private setupInterceptors() {
-    // Request interceptor
     this.axiosInstance.interceptors.request.use(
       (config) => {
         const token = storage.get<string>(STORAGE_KEYS.AUTH_TOKEN);
@@ -32,7 +31,6 @@ class ApiService {
       }
     );
 
-    // Response interceptor
     this.axiosInstance.interceptors.response.use(
       (response) => response,
       (error) => {
@@ -68,4 +66,3 @@ class ApiService {
 }
 
 export const api = new ApiService();
-

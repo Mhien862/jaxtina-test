@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import { ROUTES } from '@/lib/constants';
 import type { MenuProps } from 'antd';
+import styles from './Header.module.css';
 
 const { Header: AntHeader } = Layout;
 const { Text } = Typography;
@@ -28,35 +29,19 @@ export const Header: React.FC = () => {
   ];
 
   return (
-    <AntHeader
-      style={{
-        position: 'sticky',
-        top: 0,
-        zIndex: 1000,
-        width: '100%',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        padding: '0 24px',
-        background: '#fff',
-        boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
-      }}
-    >
-      <div
-        style={{ display: 'flex', alignItems: 'center', cursor: 'pointer' }}
-        onClick={() => navigate(ROUTES.COURSES)}
-      >
-        <BookOutlined style={{ fontSize: '24px', color: '#1890ff', marginRight: '12px' }} />
-        <Text strong style={{ fontSize: '20px', color: '#1890ff' }}>
-          Jaxtina Learning
+    <AntHeader className={styles.header}>
+      <div className={styles.logo} onClick={() => navigate(ROUTES.COURSES)}>
+        <BookOutlined className={styles.logoIcon} />
+        <Text strong className={styles.logoText}>
+          Learning Platform
         </Text>
       </div>
 
       {isAuthenticated && user && (
         <Dropdown menu={{ items: menuItems }} placement="bottomRight">
-          <Space style={{ cursor: 'pointer' }}>
-            <Avatar icon={<UserOutlined />} />
-            <Text>
+          <Space className={styles.userMenu}>
+            <Avatar icon={<UserOutlined />} className={styles.avatar} />
+            <Text className={styles.userName}>
               {user.firstName} {user.lastName}
             </Text>
           </Space>
@@ -65,4 +50,3 @@ export const Header: React.FC = () => {
     </AntHeader>
   );
 };
-

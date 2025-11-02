@@ -1,0 +1,53 @@
+.container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #8B6F47 0%, #B4926E 50%, #8B6F47 100%);
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 450px;
+  background: #FFF8E7;
+  box-shadow: 0 8px 24px rgba(62, 39, 35, 0.3);
+  border-radius: 4px;
+  border: 2px solid #8B6F47;
+}
+
+.header {
+  text-align: center;
+}
+
+.title {
+  margin-bottom: 8px;
+  color: #3E2723;
+  font-family: Georgia, serif;
+}
+
+.subtitle {
+  font-family: Georgia, serif;
+}
+
+.demo {
+  text-align: center;
+  padding: 16px;
+  background: #F5E6D3;
+  border-radius: 4px;
+  border: 1px solid #C8B299;
+}
+
+.demoLabel {
+  font-size: 12px;
+  display: block;
+  margin-bottom: 8px;
+  font-family: Georgia, serif;
+}
+
+.demoCode {
+  font-size: 12px;
+  background: #EDD9C0;
+  color: #3E2723;
+}
+

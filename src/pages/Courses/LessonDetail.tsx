@@ -22,6 +22,7 @@ import { courseService } from '@/services/courseService';
 import { DetailSkeleton } from '@/components/LoadingSkeleton';
 import { useProgress } from '@/hooks/useProgress';
 import { Button } from '@/components/Custom/Button';
+import styles from './Courses.module.css';
 
 const { Content } = Layout;
 const { Title, Text, Paragraph } = Typography;
@@ -42,7 +43,6 @@ export const LessonDetail: React.FC = () => {
         const lessonData = await courseService.getLessonById(courseId, lessonId);
         setLesson(lessonData);
         
-        // Mark as in-progress if not started
         const currentStatus = getLessonStatus(courseId, lessonId);
         if (currentStatus === 'not-started') {
           updateLessonStatus(courseId, lessonId, 'in-progress');
@@ -70,8 +70,8 @@ export const LessonDetail: React.FC = () => {
 
   if (loading) {
     return (
-      <Content style={{ padding: '24px', minHeight: 'calc(100vh - 64px)' }}>
-        <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
+      <Content className={styles.content}>
+        <div className={styles.lessonContainer}>
           <DetailSkeleton />
         </div>
       </Content>
@@ -80,8 +80,8 @@ export const LessonDetail: React.FC = () => {
 
   if (!lesson) {
     return (
-      <Content style={{ padding: '24px', minHeight: 'calc(100vh - 64px)' }}>
-        <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
+      <Content className={styles.content}>
+        <div className={styles.lessonContainer}>
           <Empty description="Lesson not found">
             <AntButton type="primary" onClick={handleBackToCourse}>
               Back to Course
@@ -117,16 +117,9 @@ export const LessonDetail: React.FC = () => {
   };
 
   return (
-    <Content
-      style={{
-        padding: '24px',
-        minHeight: 'calc(100vh - 64px)',
-        background: '#f5f5f5',
-      }}
-    >
-      <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
+    <Content className={styles.content}>
+      <div className={styles.lessonContainer}>
         <Space direction="vertical" size="large" style={{ width: '100%' }}>
-          {/* Back Button */}
           <AntButton
             icon={<ArrowLeftOutlined />}
             onClick={handleBackToCourse}
@@ -135,7 +128,6 @@ export const LessonDetail: React.FC = () => {
             Back to Course
           </AntButton>
 
-          {/* Lesson Content */}
           <Card>
             <Space direction="vertical" size="middle" style={{ width: '100%' }}>
               <Space wrap>
@@ -157,30 +149,25 @@ export const LessonDetail: React.FC = () => {
 
               <Divider />
 
-              {/* Video Player Placeholder */}
-              <div
-                style={{
+              <div style={{
+                width: '100%',
+                paddingTop: '56.25%',
+                position: 'relative',
+                background: '#000',
+                borderRadius: '8px',
+                overflow: 'hidden',
+              }}>
+                <div style={{
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
                   width: '100%',
-                  paddingTop: '56.25%', // 16:9 aspect ratio
-                  position: 'relative',
-                  background: '#000',
-                  borderRadius: '8px',
-                  overflow: 'hidden',
-                }}
-              >
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    width: '100%',
-                    height: '100%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: '#fff',
-                  }}
-                >
+                  height: '100%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: '#fff',
+                }}>
                   <Space direction="vertical" align="center">
                     <CheckCircleOutlined style={{ fontSize: '64px' }} />
                     <Text style={{ color: '#fff', fontSize: '16px' }}>
@@ -204,7 +191,6 @@ export const LessonDetail: React.FC = () => {
 
               <Divider />
 
-              {/* Action Buttons */}
               <Space size="middle" style={{ width: '100%', justifyContent: 'center' }}>
                 <Button
                   type="default"
@@ -237,4 +223,3 @@ export const LessonDetail: React.FC = () => {
     </Content>
   );
 };
-

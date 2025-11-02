@@ -1,4 +1,3 @@
-/* Global Styles */
 * {
   margin: 0;
   padding: 0;
@@ -10,54 +9,78 @@ body,
 #root {
   width: 100%;
   height: 100%;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
-    sans-serif;
+  font-family: Georgia, 'Times New Roman', serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background: #FFF8E7;
 }
 
-/* Smooth scrolling */
 html {
   scroll-behavior: smooth;
 }
 
-/* Remove default button styles */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    repeating-linear-gradient(
+      0deg,
+      rgba(62, 39, 35, 0.03) 0px,
+      transparent 1px,
+      transparent 2px,
+      rgba(62, 39, 35, 0.03) 3px
+    );
+  pointer-events: none;
+  z-index: 1;
+}
+
+#root {
+  position: relative;
+  z-index: 2;
+}
+
 button {
   font-family: inherit;
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #F5E6D3;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #888;
+  background: #8B6F47;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: #704214;
 }
 
-/* Responsive image defaults */
 img {
   max-width: 100%;
   height: auto;
+  filter: sepia(0.15) contrast(0.95);
+  transition: filter 0.3s ease;
 }
 
-/* Focus outline for accessibility */
+img:hover {
+  filter: sepia(0.05) contrast(1);
+}
+
 *:focus-visible {
-  outline: 2px solid #1890ff;
+  outline: 2px solid #8B6F47;
   outline-offset: 2px;
 }
 
-/* Print styles */
 @media print {
   * {
     background: transparent !important;
@@ -67,28 +90,27 @@ img {
   }
 }
 
-/* Mobile responsive breakpoints */
 @media (max-width: 768px) {
   body {
     font-size: 14px;
   }
 }
 
-/* Animations */
 @keyframes fadeIn {
   from {
     opacity: 0;
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
+    transform: translateY(0);
   }
 }
 
 .fade-in {
-  animation: fadeIn 0.3s ease-in;
+  animation: fadeIn 0.5s ease-out;
 }
 
-/* Utilities */
 .text-center {
   text-align: center;
 }
@@ -100,4 +122,3 @@ img {
 .text-right {
   text-align: right;
 }
-

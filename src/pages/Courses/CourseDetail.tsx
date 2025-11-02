@@ -20,6 +20,7 @@ import { DetailSkeleton } from '@/components/LoadingSkeleton';
 import { useProgress } from '@/hooks/useProgress';
 import { colors } from '@/theme/colors';
 import { ROUTES } from '@/lib/constants';
+import styles from './Courses.module.css';
 
 const { Content } = Layout;
 const { Title, Text, Paragraph } = Typography;
@@ -51,8 +52,8 @@ export const CourseDetail: React.FC = () => {
 
   if (loading) {
     return (
-      <Content style={{ padding: '24px', minHeight: 'calc(100vh - 64px)' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+      <Content className={styles.content}>
+        <div className={styles.detailContainer}>
           <DetailSkeleton />
         </div>
       </Content>
@@ -61,8 +62,8 @@ export const CourseDetail: React.FC = () => {
 
   if (!course) {
     return (
-      <Content style={{ padding: '24px', minHeight: 'calc(100vh - 64px)' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+      <Content className={styles.content}>
+        <div className={styles.detailContainer}>
           <Empty description="Course not found">
             <AntButton type="primary" onClick={() => navigate(ROUTES.COURSES)}>
               Back to Courses
@@ -107,16 +108,9 @@ export const CourseDetail: React.FC = () => {
   };
 
   return (
-    <Content
-      style={{
-        padding: '24px',
-        minHeight: 'calc(100vh - 64px)',
-        background: '#f5f5f5',
-      }}
-    >
-      <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+    <Content className={styles.content}>
+      <div className={styles.detailContainer}>
         <Space direction="vertical" size="large" style={{ width: '100%' }}>
-          {/* Back Button */}
           <AntButton
             icon={<ArrowLeftOutlined />}
             onClick={() => navigate(ROUTES.COURSES)}
@@ -125,18 +119,15 @@ export const CourseDetail: React.FC = () => {
             Back to Courses
           </AntButton>
 
-          {/* Course Cover */}
           <Card
             cover={
-              <div
-                style={{
-                  width: '100%',
-                  paddingTop: '42.85%', // 21:9 aspect ratio for header
-                  position: 'relative',
-                  overflow: 'hidden',
-                  background: '#f0f0f0',
-                }}
-              >
+              <div style={{
+                width: '100%',
+                paddingTop: '42.85%',
+                position: 'relative',
+                overflow: 'hidden',
+                background: '#f0f0f0',
+              }}>
                 <img
                   alt={course.title}
                   src={course.thumbnail}
@@ -187,7 +178,6 @@ export const CourseDetail: React.FC = () => {
             </Space>
           </Card>
 
-          {/* Lessons List */}
           <Card>
             <Title level={3} style={{ marginBottom: '24px' }}>
               Course Lessons
@@ -205,4 +195,3 @@ export const CourseDetail: React.FC = () => {
     </Content>
   );
 };
-

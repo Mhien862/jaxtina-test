@@ -16,6 +16,7 @@ import { CourseCard } from '@/components/CourseCard';
 import { LoadingSkeleton } from '@/components/LoadingSkeleton';
 import { useCourses } from '@/hooks/useCourses';
 import { PAGINATION, COURSE_LEVELS } from '@/lib/constants';
+import styles from './Courses.module.css';
 
 const { Content } = Layout;
 const { Title, Text } = Typography;
@@ -59,16 +60,9 @@ export const CoursesList: React.FC = () => {
   }, []);
 
   return (
-    <Content
-      style={{
-        padding: '24px',
-        minHeight: 'calc(100vh - 64px)',
-        background: '#f5f5f5',
-      }}
-    >
-      <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
+    <Content className={styles.content}>
+      <div className={styles.container}>
         <Space direction="vertical" size="large" style={{ width: '100%' }}>
-          {/* Header */}
           <Card>
             <Space direction="vertical" size="middle" style={{ width: '100%' }}>
               <Title level={2} style={{ margin: 0 }}>
@@ -78,7 +72,6 @@ export const CoursesList: React.FC = () => {
                 Discover the perfect course to enhance your skills
               </Text>
 
-              {/* Search and Filter */}
               <Row gutter={[16, 16]}>
                 <Col xs={24} md={16}>
                   <Search
@@ -107,24 +100,20 @@ export const CoursesList: React.FC = () => {
                 </Col>
               </Row>
 
-              {/* Results count */}
               <Text type="secondary">
                 {loading ? 'Loading...' : `Found ${total} course${total !== 1 ? 's' : ''}`}
               </Text>
             </Space>
           </Card>
 
-          {/* Error State */}
           {error && (
             <Card>
               <Empty description={error} />
             </Card>
           )}
 
-          {/* Loading State */}
           {loading && <LoadingSkeleton count={PAGINATION.PAGE_SIZE} />}
 
-          {/* Empty State */}
           {!loading && !error && courses.length === 0 && (
             <Card>
               <Empty
@@ -140,7 +129,6 @@ export const CoursesList: React.FC = () => {
             </Card>
           )}
 
-          {/* Course Grid */}
           {!loading && !error && courses.length > 0 && (
             <>
               <Row gutter={[24, 24]}>
@@ -151,7 +139,6 @@ export const CoursesList: React.FC = () => {
                 ))}
               </Row>
 
-              {/* Pagination */}
               {total > PAGINATION.PAGE_SIZE && (
                 <div style={{ display: 'flex', justifyContent: 'center', marginTop: '32px' }}>
                   <Pagination
@@ -173,4 +160,3 @@ export const CoursesList: React.FC = () => {
     </Content>
   );
 };
-

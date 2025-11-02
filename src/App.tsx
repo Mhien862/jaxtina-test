@@ -8,7 +8,6 @@ import { initializeFirebase } from './lib/firebase';
 
 function App() {
   useEffect(() => {
-    // Initialize Firebase on app mount
     try {
       initializeFirebase();
     } catch (error) {
@@ -28,4 +27,3 @@ function App() {
 }
 
 export default App;
-

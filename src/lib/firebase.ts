@@ -7,7 +7,6 @@ let app: FirebaseApp | null = null;
 let auth: Auth | null = null;
 let db: Firestore | null = null;
 
-// Initialize Firebase
 export const initializeFirebase = () => {
   if (!app) {
     app = initializeApp(FIREBASE_CONFIG);
@@ -30,4 +29,3 @@ export const getFirebaseDb = () => {
   }
   return db!;
 };
-

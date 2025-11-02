@@ -1,0 +1,44 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: #F5E6D3;
+  border-bottom: 2px solid #8B6F47;
+  box-shadow: 0 2px 8px rgba(62, 39, 35, 0.15);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.logoIcon {
+  font-size: 24px;
+  color: #8B6F47;
+  margin-right: 12px;
+}
+
+.logoText {
+  font-size: 20px;
+  color: #3E2723;
+  font-family: Georgia, serif;
+}
+
+.userMenu {
+  cursor: pointer;
+}
+
+.avatar {
+  background: #8B6F47;
+}
+
+.userName {
+  color: #3E2723;
+}
+

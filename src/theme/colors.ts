@@ -1,44 +1,41 @@
 export const colors = {
-  primary: '#1890ff',
-  secondary: '#52c41a',
-  success: '#52c41a',
-  warning: '#faad14',
-  error: '#ff4d4f',
-  info: '#1890ff',
+  primary: '#8B6F47',
+  secondary: '#B4926E',
+  success: '#6B8E23',
+  warning: '#D4A574',
+  error: '#A0522D',
+  info: '#8B7355',
   
   text: {
-    primary: '#262626',
-    secondary: '#595959',
-    disabled: '#bfbfbf',
-    inverse: '#ffffff',
+    primary: '#3E2723',
+    secondary: '#6D4C41',
+    disabled: '#A1887F',
+    inverse: '#FFF8E7',
   },
   
   background: {
-    default: '#ffffff',
-    paper: '#fafafa',
-    hover: '#f5f5f5',
+    default: '#FFF8E7',
+    paper: '#F5E6D3',
+    hover: '#EDD9C0',
   },
   
   border: {
-    light: '#f0f0f0',
-    main: '#d9d9d9',
-    dark: '#bfbfbf',
+    light: '#E4D5B7',
+    main: '#C8B299',
+    dark: '#9E8667',
   },
   
-  // Level colors
   level: {
-    S: '#f5222d',
-    Pres: '#fa8c16',
-    TC: '#52c41a',
-    MTC: '#1890ff',
+    S: '#A0522D',
+    Pres: '#CD853F',
+    TC: '#8B7355',
+    MTC: '#704214',
   },
   
-  // Course type colors
   courseType: {
-    IELTS: '#722ed1',
-    TOEIC: '#eb2f96',
-    '4SKILLS': '#13c2c2',
-    VSTEP: '#fa8c16',
+    IELTS: '#8B4789',
+    TOEIC: '#A0728E',
+    '4SKILLS': '#6B8E8E',
+    VSTEP: '#B87333',
   },
 };
-

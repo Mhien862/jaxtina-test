@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Form, Input, Card, Typography, Space, Alert, message } from 'antd';
 import { LockOutlined, MailOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
@@ -6,6 +6,7 @@ import { Button } from '@/components/Custom/Button';
 import { useAuth } from '@/hooks/useAuth';
 import { validateEmail, validatePassword } from '@/utils/validators';
 import { ROUTES } from '@/lib/constants';
+import styles from './Login.module.css';
 
 const { Title, Text } = Typography;
 
@@ -33,30 +34,16 @@ export const Login: React.FC = () => {
   };
 
   return (
-    <div
-      style={{
-        minHeight: '100vh',
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-        padding: '20px',
-      }}
-    >
-      <Card
-        style={{
-          width: '100%',
-          maxWidth: '450px',
-          boxShadow: '0 8px 24px rgba(0,0,0,0.15)',
-          borderRadius: '12px',
-        }}
-      >
+    <div className={styles.container}>
+      <Card className={styles.card}>
         <Space direction="vertical" size="large" style={{ width: '100%' }}>
-          <div style={{ textAlign: 'center' }}>
-            <Title level={2} style={{ marginBottom: '8px' }}>
+          <div className={styles.header}>
+            <Title level={2} className={styles.title}>
               Welcome Back
             </Title>
-            <Text type="secondary">Sign in to continue learning</Text>
+            <Text type="secondary" className={styles.subtitle}>
+              Sign in to continue learning
+            </Text>
           </div>
 
           {error && (
@@ -103,9 +90,7 @@ export const Login: React.FC = () => {
                     if (!value || validatePassword(value)) {
                       return Promise.resolve();
                     }
-                    return Promise.reject(
-                      new Error('Password must be at least 6 characters')
-                    );
+                    return Promise.reject(new Error('Password must be at least 6 characters'));
                   },
                 },
               ]}
@@ -118,24 +103,18 @@ export const Login: React.FC = () => {
             </Form.Item>
 
             <Form.Item>
-              <Button
-                type="primary"
-                htmlType="submit"
-                loading={loading}
-                block
-                size="large"
-              >
+              <Button type="primary" htmlType="submit" loading={loading} block size="large">
                 Sign In
               </Button>
             </Form.Item>
           </Form>
 
-          <div style={{ textAlign: 'center', padding: '16px', background: '#f5f5f5', borderRadius: '8px' }}>
-            <Text type="secondary" style={{ fontSize: '12px', display: 'block', marginBottom: '8px' }}>
-              Demo Credentials (DummyJSON):
+          <div className={styles.demo}>
+            <Text type="secondary" className={styles.demoLabel}>
+              Demo Credentials:
             </Text>
-            <Text code style={{ fontSize: '12px' }}>
-              Email: emilys@example.com | Password: emilyspass
+            <Text code className={styles.demoCode}>
+              emilys@example.com / emilyspass
             </Text>
           </div>
         </Space>
@@ -143,4 +122,3 @@ export const Login: React.FC = () => {
     </div>
   );
 };
-

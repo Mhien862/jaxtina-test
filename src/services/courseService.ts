@@ -1,6 +1,5 @@
 import { Course, Lesson, CourseLevel, KindOfCourse } from '@/types';
 
-// Mock data generator
 const generateMockCourses = (): Course[] => {
   const levels: CourseLevel[] = ['S', 'Pres', 'TC', 'MTC'];
   const types: KindOfCourse[] = ['IELTS', 'TOEIC', '4SKILLS', 'VSTEP'];
@@ -78,7 +77,6 @@ const getCourseTitle = (index: number): string => {
   return titles[index % titles.length];
 };
 
-// Mock courses data
 const mockCourses = generateMockCourses();
 
 export const courseService = {
@@ -88,12 +86,10 @@ export const courseService = {
     search?: string,
     level?: string
   ): Promise<{ courses: Course[]; total: number }> => {
-    // Simulate API delay
     await new Promise((resolve) => setTimeout(resolve, 500));
 
     let filteredCourses = [...mockCourses];
 
-    // Apply search filter
     if (search) {
       filteredCourses = filteredCourses.filter((course) =>
         course.title.toLowerCase().includes(search.toLowerCase()) ||
@@ -101,7 +97,6 @@ export const courseService = {
       );
     }
 
-    // Apply level filter
     if (level && level !== 'All') {
       filteredCourses = filteredCourses.filter((course) => course.level === level);
     }
@@ -118,7 +113,6 @@ export const courseService = {
   },
 
   getCourseById: async (id: string): Promise<Course | null> => {
-    // Simulate API delay
     await new Promise((resolve) => setTimeout(resolve, 300));
 
     const course = mockCourses.find((c) => c.id === id);
@@ -126,7 +120,6 @@ export const courseService = {
   },
 
   getLessonById: async (courseId: string, lessonId: string): Promise<Lesson | null> => {
-    // Simulate API delay
     await new Promise((resolve) => setTimeout(resolve, 300));
 
     const course = mockCourses.find((c) => c.id === courseId);
@@ -136,4 +129,3 @@ export const courseService = {
     return lesson || null;
   },
 };
-

@@ -4,6 +4,7 @@ import { ClockCircleOutlined, CheckCircleOutlined, PlayCircleOutlined } from '@a
 import { useNavigate } from 'react-router-dom';
 import { Lesson, LessonStatus } from '@/types';
 import { useProgress } from '@/hooks/useProgress';
+import styles from './LessonItem.module.css';
 
 const { Text, Title } = Typography;
 
@@ -25,11 +26,11 @@ export const LessonItem: React.FC<LessonItemProps> = ({ lesson, courseId }) => {
   const getStatusIcon = (status: LessonStatus) => {
     switch (status) {
       case 'completed':
-        return <CheckCircleOutlined style={{ color: '#52c41a', fontSize: '20px' }} />;
+        return <CheckCircleOutlined className={styles.iconCompleted} />;
       case 'in-progress':
-        return <PlayCircleOutlined style={{ color: '#1890ff', fontSize: '20px' }} />;
+        return <PlayCircleOutlined className={styles.iconInProgress} />;
       default:
-        return <PlayCircleOutlined style={{ color: '#d9d9d9', fontSize: '20px' }} />;
+        return <PlayCircleOutlined className={styles.iconNotStarted} />;
     }
   };
 
@@ -55,18 +56,15 @@ export const LessonItem: React.FC<LessonItemProps> = ({ lesson, courseId }) => {
     }
   };
 
+  const cardClassName = status === 'completed' 
+    ? `${styles.card} ${styles.cardCompleted}` 
+    : styles.card;
+
   return (
-    <Card
-      hoverable
-      onClick={handleClick}
-      style={{
-        marginBottom: '16px',
-        border: status === 'completed' ? '1px solid #52c41a' : undefined,
-      }}
-    >
-      <Space style={{ width: '100%', justifyContent: 'space-between' }} align="start">
+    <Card hoverable onClick={handleClick} className={cardClassName}>
+      <Space className={styles.content} align="start">
         <Space align="start">
-          <div style={{ marginTop: '4px' }}>{getStatusIcon(status)}</div>
+          <div className={styles.statusIcon}>{getStatusIcon(status)}</div>
           <Space direction="vertical" size="small">
             <Space>
               <Badge
@@ -74,7 +72,7 @@ export const LessonItem: React.FC<LessonItemProps> = ({ lesson, courseId }) => {
                 style={{ backgroundColor: '#1890ff' }}
                 overflowCount={999}
               />
-              <Title level={5} style={{ margin: 0 }}>
+              <Title level={5} className={styles.title}>
                 {lesson.title}
               </Title>
             </Space>
@@ -89,4 +87,3 @@ export const LessonItem: React.FC<LessonItemProps> = ({ lesson, courseId }) => {
     </Card>
   );
 };
-

@@ -1,0 +1,36 @@
+.card {
+  margin-bottom: 16px;
+}
+
+.cardCompleted {
+  border: 1px solid #52c41a;
+}
+
+.content {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.statusIcon {
+  margin-top: 4px;
+}
+
+.iconCompleted {
+  color: #52c41a;
+  font-size: 20px;
+}
+
+.iconInProgress {
+  color: #1890ff;
+  font-size: 20px;
+}
+
+.iconNotStarted {
+  color: #d9d9d9;
+  font-size: 20px;
+}
+
+.title {
+  margin: 0;
+}
+
